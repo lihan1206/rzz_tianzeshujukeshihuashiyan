@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="天择数据可视化实验系统 - 登录">
+  <title>登录 - 天择数据可视化实验系统</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('../assets/login-bg.png') no-repeat center center;
+      background-size: cover;
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    .login-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 15, 30, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 1;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 2;
+      width: 420px;
+      padding: 40px;
+      background: rgba(20, 25, 40, 0.85);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      text-align: center;
+    }
+
+    .login-logo {
+      margin-bottom: 24px;
+    }
+
+    .login-logo svg {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .login-title {
+      font-size: 24px;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      padding-left: 40px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #4fc3f7;
+      box-shadow: 0 0 0 2px rgba(79, 195, 247, 0.2);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 36px;
+      left: 12px;
+      color: rgba(255, 255, 255, 0.4);
+      width: 18px;
+      height: 18px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #7c4dff, #4fc3f7);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(124, 77, 255, 0.3);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(124, 77, 255, 0.5);
+    }
+
+    .login-error {
+      color: #ff6b6b;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .demo-hint {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-overlay"></div>
+  <div class="login-container">
+    <div class="login-logo">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="17" stroke="url(#lg1)" stroke-width="2" />
+        <path d="M9 24 L14 16 L19 20 L24 11 L27 15" stroke="#4fc3f7" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <circle cx="14" cy="16" r="2" fill="#7c4dff" />
+        <circle cx="19" cy="20" r="2" fill="#7c4dff" />
+        <circle cx="24" cy="11" r="2" fill="#4fc3f7" />
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7c4dff" />
+            <stop offset="100%" stop-color="#4fc3f7" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="login-title">天择数据可视化</div>
+    <div class="login-subtitle">多维数据实验与可视化分析系统</div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">账号</label>
+        <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+          <path d="M10 10a4 4 0 100-8 4 4 0 000 8zm-6 8a6 6 0 0112 0H4z" fill="currentColor" />
+        </svg>
+        <input type="text" id="username" placeholder="请输入管理员账号" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="password">密码</label>
+        <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+          <path fill-rule="evenodd"
+            d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+            clip-rule="evenodd" fill="currentColor" />
+        </svg>
+        <input type="password" id="password" placeholder="请输入密码">
+      </div>
+      <div class="login-error" id="loginError"></div>
+      <button type="submit" class="login-btn">安全登录</button>
+    </form>
+
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="天择数据可视化实验系统 - 支持数据上传、智能筛选与多类型图表可视化分析">
+  <title>天择数据可视化实验系统</title>
+  <link rel="stylesheet" href="css/main.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <div class="logo-area">
+          <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" stroke="url(#lg1)" stroke-width="2"/>
+            <path d="M9 24 L14 16 L19 20 L24 11 L27 15" stroke="#4fc3f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="16" r="2" fill="#7c4dff"/>
+            <circle cx="19" cy="20" r="2" fill="#7c4dff"/>
+            <circle cx="24" cy="11" r="2" fill="#4fc3f7"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7c4dff"/>
+                <stop offset="100%" stop-color="#4fc3f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">天择数据可视化实验系统</span>
+        </div>
+      </div>
+      <div class="top-bar-center">
+        <nav class="tab-nav" id="mainTabNav">
+          <button class="tab-btn active" data-tab="dashboard" id="tabDashboard">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1" fill="currentColor" opacity=".5"/></svg>
+            系统总览
+          </button>
+          <button class="tab-btn" data-tab="workspace" id="tabWorkspace">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1" fill="currentColor" opacity=".8"/><rect x="11" y="2" width="7" height="7" rx="1" fill="currentColor" opacity=".5"/><rect x="2" y="11" width="7" height="7" rx="1" fill="currentColor" opacity=".5"/><rect x="11" y="11" width="7" height="7" rx="1" fill="currentColor" opacity=".8"/></svg>
+            工作台
+          </button>
+          <button class="tab-btn" data-tab="experiments" id="tabExperiments">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M4 16V8l4-4h8v12H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 4v4H4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 12h6M7 14.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            实验记录
+          </button>
+          <button class="tab-btn" data-tab="compare" id="tabCompare">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="1" y="4" width="8" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="4" width="8" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+            对比分析
+          </button>
+        </nav>
+      </div>
+      <div class="top-bar-right">
+        <button class="btn-ghost" id="btnSaveExperiment" title="保存当前实验">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h9l3 3v9H4V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="7" y="13" width="6" height="3" rx=".5" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="4" width="5" height="4" rx=".5" fill="currentColor" opacity=".6"/></svg>
+          保存实验
+        </button>
+        <button class="btn-ghost" id="btnClearAll" title="清除全部数据">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 6h10l-1 10H6L5 6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6h14M8 6V4h4v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          清除
+        </button>
+        <div class="user-profile" id="userProfile">
+          <span class="user-avatar">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="user-name" id="userNameDisplay">Admin</span>
+          <button class="btn-logout" id="btnLogout" title="退出登录">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M7 10h10m0 0l-3-3m3 3l-3 3M9 4H5v12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-layout">
+      <!-- 左侧数据面板 -->
+      <aside class="side-panel left-panel" id="leftPanel">
+        <div class="panel-section" id="importSection">
+          <div class="section-title">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            数据导入
+          </div>
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-inner">
+              <svg viewBox="0 0 48 48" fill="none" class="upload-icon"><circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" opacity=".3"/><path d="M24 32V20M18 26l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 36h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <p class="upload-hint">拖拽CSV文件至此处</p>
+              <p class="upload-sub">或</p>
+              <button class="btn-primary" id="btnSelectFile">选择文件</button>
+              <input type="file" id="fileInput" accept=".csv" style="display:none">
+            </div>
+          </div>
+        </div>
+
+        <!-- 字段信息面板，初始隐藏 -->
+        <div class="panel-section" id="fieldsSection" style="display:none">
+          <div class="section-title">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            字段列表
+            <span class="field-count" id="fieldCount"></span>
+          </div>
+          <div class="data-stats" id="dataStats"></div>
+          <div class="fields-list" id="fieldsList"></div>
+        </div>
+
+        <!-- 筛选条件面板 -->
+        <div class="panel-section" id="filterSection" style="display:none">
+          <div class="section-title">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M2 3h12l-4.5 5.5V14l-3-1.5V8.5L2 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            天择筛选
+            <button class="add-filter-btn" id="btnAddFilter" title="添加筛选条件">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="smart-recommend" id="smartRecommend">
+            <div class="recommend-label">智能推荐</div>
+            <div class="recommend-list" id="recommendList"></div>
+          </div>
+          <div class="filter-logic-row" id="filterLogicRow" style="display:none">
+            <span>多条件逻辑：</span>
+            <label class="radio-label"><input type="radio" name="filterLogic" value="AND" checked> AND</label>
+            <label class="radio-label"><input type="radio" name="filterLogic" value="OR"> OR</label>
+          </div>
+          <div class="filters-container" id="filtersContainer"></div>
+          <div class="filter-actions" id="filterActions" style="display:none">
+            <button class="btn-accent" id="btnApplyFilter">应用筛选</button>
+            <button class="btn-ghost" id="btnClearFilter">清除筛选</button>
+          </div>
+          <div class="filter-result-hint" id="filterResultHint"></div>
+        </div>
+      </aside>
+
+      <!-- 中间工作区 -->
+      <div class="workspace" id="workspace">
+        
+        <!-- 系统总览视图 -->
+        <div class="tab-view active" id="view-dashboard">
+          <div class="dashboard-header">
+            <h2>系统总览</h2>
+            <p class="dashboard-subtitle">欢迎使用天择数据可视化实验系统，这里是您的数据概览。</p>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dash-card">
+              <div class="dash-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="dash-info">
+                <h3>累计处理文件</h3>
+                <div class="dash-value" id="dashTotalFiles">0 <span class="dash-unit">个</span></div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16m-7 6h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="dash-info">
+                <h3>已分析数据条数</h3>
+                <div class="dash-value" id="dashTotalRows">0 <span class="dash-unit">条</span></div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="dash-info">
+                <h3>生成图表总数</h3>
+                <div class="dash-value" id="dashTotalCharts">0 <span class="dash-unit">次</span></div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="dash-info">
+                <h3>保存的实验记录</h3>
+                <div class="dash-value" id="dashTotalExps">0 <span class="dash-unit">项</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-banner">
+            <div class="banner-content">
+              <h3>智能可视化，发现数据背后的价值</h3>
+              <p>系统已内置丰富的数据分析图表、筛选过滤算法，支持多实验对比分析。请前往“工作台”开始您的第一次实验。</p>
+              <button class="btn-primary" id="btnGoWorkspace">立即前往工作台</button>
+            </div>
+            <div class="banner-graphic">
+              <!-- 图形装饰 -->
+              <svg viewBox="0 0 200 120" fill="none">
+                <path d="M10 100 L50 60 L90 80 L140 30 L190 50" stroke="url(#dashGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="50" cy="60" r="4" fill="#4fc3f7"/>
+                <circle cx="90" cy="80" r="4" fill="#7c4dff"/>
+                <circle cx="140" cy="30" r="4" fill="#4fc3f7"/>
+                <defs>
+                  <linearGradient id="dashGrad" x1="0" y1="0" x2="200" y2="0">
+                    <stop offset="0%" stop-color="#4fc3f7"/>
+                    <stop offset="100%" stop-color="#7c4dff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 工作台视图 -->
+        <div class="tab-view" id="view-workspace">
+          <!-- 图表配置栏 -->
+          <div class="chart-config-bar" id="chartConfigBar" style="display:none">
+            <div class="config-group">
+              <label>图表类型</label>
+              <div class="chart-type-picker" id="chartTypePicker">
+                <button class="chart-type-btn active" data-type="bar" title="柱状图">
+                  <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="10" width="4" height="8" fill="currentColor" opacity=".9" rx=".5"/><rect x="8" y="6" width="4" height="12" fill="currentColor" opacity=".9" rx=".5"/><rect x="14" y="3" width="4" height="15" fill="currentColor" opacity=".9" rx=".5"/></svg>
+                  柱状图
+                </button>
+                <button class="chart-type-btn" data-type="line" title="折线图">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M2 16L7 9l4 4 4-8 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  折线图
+                </button>
+                <button class="chart-type-btn" data-type="scatter" title="散点图">
+                  <svg viewBox="0 0 20 20" fill="none"><circle cx="5" cy="14" r="2" fill="currentColor"/><circle cx="10" cy="8" r="2" fill="currentColor"/><circle cx="15" cy="11" r="2" fill="currentColor"/><circle cx="7" cy="4" r="2" fill="currentColor"/></svg>
+                  散点图
+                </button>
+                <button class="chart-type-btn" data-type="pie" title="饼图">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M10 10L10 2A8 8 0 0 1 18 10z" fill="currentColor" opacity=".9"/><path d="M10 10L18 10A8 8 0 0 1 4.3 16.7z" fill="currentColor" opacity=".6"/><path d="M10 10L4.3 16.7A8 8 0 0 1 10 2z" fill="currentColor" opacity=".35"/></svg>
+                  饼图
+                </button>
+                <button class="chart-type-btn" data-type="area" title="面积图">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M2 16L6 10l4 3 4-7 4 4V18H2V16z" fill="currentColor" opacity=".35"/><path d="M2 16L6 10l4 3 4-7 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  面积图
+                </button>
+                <button class="chart-type-btn" data-type="radar" title="雷达图">
+                  <svg viewBox="0 0 20 20" fill="none"><polygon points="10,2 17,7 14,16 6,16 3,7" stroke="currentColor" stroke-width="1.5" fill="currentColor" opacity=".2"/><polygon points="10,5 14,8.5 12,14.5 8,14.5 6,8.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+                  雷达图
+                </button>
+              </div>
+            </div>
+            <div class="config-group">
+              <label for="selectXField">X轴字段</label>
+              <select id="selectXField" class="field-select"></select>
+            </div>
+            <div class="config-group" id="yFieldGroup">
+              <label>Y轴字段</label>
+              <div class="y-fields-picker" id="yFieldsPicker"></div>
+            </div>
+            <div class="config-group" id="chartTitleGroup">
+              <label for="chartTitleInput">图表标题</label>
+              <input type="text" id="chartTitleInput" class="text-input" placeholder="自定义标题">
+            </div>
+            <div class="config-group">
+              <label>配色方案</label>
+              <div class="color-theme-picker" id="colorThemePicker">
+                <button class="theme-btn active" data-theme="default" title="默认蓝紫"><span class="theme-dot" style="background:linear-gradient(135deg,#7c4dff,#4fc3f7)"></span></button>
+                <button class="theme-btn" data-theme="warm" title="暖色系"><span class="theme-dot" style="background:linear-gradient(135deg,#ff6b6b,#ffd93d)"></span></button>
+                <button class="theme-btn" data-theme="nature" title="自然绿"><span class="theme-dot" style="background:linear-gradient(135deg,#00c853,#69f0ae)"></span></button>
+                <button class="theme-btn" data-theme="ocean" title="深海蓝"><span class="theme-dot" style="background:linear-gradient(135deg,#0d47a1,#29b6f6)"></span></button>
+              </div>
+            </div>
+            <div class="config-group config-actions">
+              <button class="btn-accent" id="btnRenderChart">生成图表</button>
+              <button class="btn-ghost" id="btnExportChart">导出图片</button>
+            </div>
+          </div>
+
+          <!-- 图表展示区 -->
+          <div class="chart-area" id="chartArea">
+            <div class="empty-state" id="emptyState">
+              <svg viewBox="0 0 80 80" fill="none" class="empty-icon">
+                <circle cx="40" cy="40" r="38" stroke="currentColor" stroke-width="1.5" opacity=".15"/>
+                <path d="M20 55 L30 38 L40 44 L52 28 L60 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+                <rect x="15" y="56" width="50" height="2" rx="1" fill="currentColor" opacity=".15"/>
+                <circle cx="30" cy="38" r="3" fill="currentColor" opacity=".3"/>
+                <circle cx="40" cy="44" r="3" fill="currentColor" opacity=".3"/>
+                <circle cx="52" cy="28" r="3" fill="currentColor" opacity=".3"/>
+              </svg>
+              <p>请先导入CSV数据文件</p>
+              <p class="empty-sub">支持拖拽或点击选择文件上传</p>
+            </div>
+            <div class="chart-wrapper" id="chartWrapper" style="display:none">
+              <div class="chart-header">
+                <span class="chart-title-display" id="chartTitleDisplay"></span>
+                <div class="chart-info">
+                  <span id="chartDataInfo" class="chart-data-info"></span>
+                </div>
+              </div>
+              <div class="canvas-container">
+                <canvas id="mainChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 数据预览区 -->
+          <div class="data-preview-area" id="dataPreviewArea" style="display:none">
+            <div class="preview-header">
+              <div class="preview-title">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M2 3h12v10H2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 6h12M5 3v10" stroke="currentColor" stroke-width="1.3"/></svg>
+                数据预览
+                <span id="previewRowCount" class="row-count-badge"></span>
+              </div>
+              <div class="preview-controls">
+                <button class="btn-ghost btn-sm" id="btnExportCSV">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  导出CSV
+                </button>
+                <div class="page-controls">
+                  <button class="btn-ghost btn-sm" id="btnPrevPage">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <span id="pageInfo" class="page-info">1 / 1</span>
+                  <button class="btn-ghost btn-sm" id="btnNextPage">
+                    <svg viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="data-table" id="dataTable">
+                <thead id="dataTableHead"></thead>
+                <tbody id="dataTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实验记录视图 -->
+        <div class="tab-view" id="view-experiments">
+          <div class="experiments-header">
+            <h2>实验记录</h2>
+            <div class="exp-header-actions">
+              <button class="btn-ghost" id="btnExportExpConfig">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M4 4h5l3 3v5H4V4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 4v3h3" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                导出配置
+              </button>
+              <button class="btn-ghost" id="btnImportExpConfig">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M8 10V4M5 7l3-3 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                导入配置
+              </button>
+              <input type="file" id="importConfigInput" accept=".json" style="display:none">
+            </div>
+          </div>
+          <div class="experiments-grid" id="experimentsGrid">
+            <div class="experiments-empty" id="experimentsEmpty">
+              <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="1.3" opacity=".2"/><path d="M20 35V22l5-5h10l5 5v13H20z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".4"/><path d="M25 22v5H20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".4"/></svg>
+              <p>暂无实验记录</p>
+              <p class="empty-sub">完成图表配置后，点击顶部"保存实验"来记录</p>
+            </div>
+            <div id="expCardsList"></div>
+          </div>
+        </div>
+
+        <!-- 对比分析视图 -->
+        <div class="tab-view" id="view-compare">
+          <div class="compare-header">
+            <h2>实验对比分析</h2>
+          </div>
+          <div class="compare-layout">
+            <div class="compare-slot" id="compareSlotA">
+              <div class="compare-slot-header">
+                <span class="compare-label">实验 A</span>
+                <select class="field-select" id="compareSelectA"><option value="">-- 选择实验 --</option></select>
+              </div>
+              <div class="compare-chart-wrap">
+                <canvas id="compareChartA"></canvas>
+                <div class="compare-empty" id="compareEmptyA">请选择实验</div>
+              </div>
+              <div class="compare-stat" id="compareStatA"></div>
+            </div>
+            <div class="compare-divider">
+              <svg viewBox="0 0 20 60" fill="none"><path d="M10 5v50" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity=".3"/></svg>
+            </div>
+            <div class="compare-slot" id="compareSlotB">
+              <div class="compare-slot-header">
+                <span class="compare-label">实验 B</span>
+                <select class="field-select" id="compareSelectB"><option value="">-- 选择实验 --</option></select>
+              </div>
+              <div class="compare-chart-wrap">
+                <canvas id="compareChartB"></canvas>
+                <div class="compare-empty" id="compareEmptyB">请选择实验</div>
+              </div>
+              <div class="compare-stat" id="compareStatB"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 保存实验弹框 -->
+  <div class="modal-overlay" id="modalSaveExp" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <span>保存实验配置</span>
+        <button class="modal-close" id="modalSaveClose">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>实验名称</label>
+          <input type="text" id="expNameInput" class="text-input" placeholder="请输入实验名称">
+        </div>
+        <div class="form-group">
+          <label>备注说明</label>
+          <textarea id="expRemarkInput" class="text-input textarea" placeholder="可选：描述本次实验的目的与发现"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="btnCancelSave">取消</button>
+        <button class="btn-primary" id="btnConfirmSave">确认保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通知提示 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 加载遮罩 -->
+  <div class="loading-mask" id="loadingMask" style="display:none">
+    <div class="loading-spinner">
+      <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="url(#loadGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="80 26"/><defs><linearGradient id="loadGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7c4dff"/><stop offset="100%" stop-color="#4fc3f7"/></linearGradient></defs></svg>
+    </div>
+    <span class="loading-text">数据处理中...</span>
+  </div>
+
+  <script src="lib/papaparse.min.js"></script>
+  <script src="lib/chart.min.js"></script>
+  <script src="js/dataparser.js?v=3"></script>
+  <script src="js/filter.js?v=3"></script>
+  <script src="js/chartrender.js?v=3"></script>
+  <script src="js/experiment.js?v=3"></script>
+  <script src="js/export.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
